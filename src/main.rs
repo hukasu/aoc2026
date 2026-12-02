@@ -11,5 +11,9 @@ fn main() {
         panic!("Second argument must be an integer.");
     };
 
-    aoc2026::run(day, part);
+    let Ok(input) = std::fs::read_to_string(format!("inputs/day_{day}.txt")) else {
+        panic!("Failed to load input file")
+    };
+
+    aoc2026::run(day, part, &input);
 }
