@@ -1,6 +1,6 @@
 mod day1;
 
-pub fn run(day: u32, part: u32, input: &str) {
+pub fn run(day: u32, part: u32, input: &str) -> u32 {
     if !(1..=2).contains(&part) {
         panic!("Part must be 1 or 2.");
     }
@@ -11,7 +11,5 @@ pub fn run(day: u32, part: u32, input: &str) {
         (other, _) => panic!("Invalid day {other}"),
     };
 
-    let res = (function)(input);
-
-    println!("{res}");
+    (function)(input)
 }

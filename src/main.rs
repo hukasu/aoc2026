@@ -15,5 +15,7 @@ fn main() {
         panic!("Failed to load input file")
     };
 
-    aoc2026::run(day, part, &input);
+    let res = aoc2026::run(day, part, &input);
+
+    println!("{res}");
 }
