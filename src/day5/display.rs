@@ -18,13 +18,7 @@ impl Add<Button> for Display {
 
     fn add(self, rhs: Button) -> Self::Output {
         match rhs {
-            Button::Append(digit) => {
-                if self.0 == 0 {
-                    Display(digit)
-                } else {
-                    Display(self.0 * 10 + digit)
-                }
-            }
+            Button::Append(digit) => Display(self.0 * 10 + digit),
             Button::Multiply(digit) => Display(self.0 * digit),
             Button::Divide(digit) => Display(self.0 / digit),
             Button::FindReplace(l, r) => {
