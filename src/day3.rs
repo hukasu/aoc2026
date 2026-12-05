@@ -1,16 +1,5 @@
 pub fn part1(input: &str) -> u32 {
-    let row_len = input.lines().next().unwrap().len();
-    let grid = input
-        .bytes()
-        .filter_map(|byte| match byte {
-            b'.' => Some(0u8),
-            b'#' => Some(1u8),
-            b'\n' => None,
-            _ => panic!("Invalid character in input"),
-        })
-        .collect::<Vec<_>>();
-    assert_eq!(grid.len() % row_len, 0, "Malformed grid");
-    let col_len = grid.len() / row_len;
+    let (grid, row_len, col_len) = setup(input);
 
     let mut squares = 0;
 
@@ -35,18 +24,7 @@ pub fn part1(input: &str) -> u32 {
 }
 
 pub fn part2(input: &str) -> u32 {
-    let row_len = input.lines().next().unwrap().len();
-    let grid = input
-        .bytes()
-        .filter_map(|byte| match byte {
-            b'.' => Some(0u8),
-            b'#' => Some(1u8),
-            b'\n' => None,
-            _ => panic!("Invalid character in input"),
-        })
-        .collect::<Vec<_>>();
-    assert_eq!(grid.len() % row_len, 0, "Malformed grid");
-    let col_len = grid.len() / row_len;
+    let (grid, row_len, col_len) = setup(input);
 
     let mut squares = 0;
 
@@ -70,6 +48,25 @@ pub fn part2(input: &str) -> u32 {
     }
 
     squares
+}
+
+fn setup(input: &str) -> (Vec<u8>, usize, usize) {
+    let Some(row_len) = input.as_bytes().iter().position(|byte| *byte == b'\n') else {
+        panic!("Single row input");
+    };
+    let grid = input
+        .bytes()
+        .filter_map(|byte| match byte {
+            b'.' => Some(0u8),
+            b'#' => Some(1u8),
+            b'\n' => None,
+            _ => panic!("Invalid character in input"),
+        })
+        .collect::<Vec<_>>();
+    assert_eq!(grid.len() % row_len, 0, "Malformed grid");
+    let col_len = grid.len() / row_len;
+
+    (grid, row_len, col_len)
 }
 
 #[cfg(test)]
